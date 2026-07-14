@@ -1,0 +1,147 @@
+
+.horizontal-words-section{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--bg-color);
+    overflow: hidden;
+}
+.horizontal-words__relative{
+    padding-left: 25vw;
+    padding-right: 25vw;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap ;
+    display: flex;
+    align-items: center;
+}
+
+
+.horizontal-words__arrow-svg{
+    width:23.75em ;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translate(-160%, -35%);
+
+}
+
+
+.horizontal-words__bottom-text{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, 9em);
+    width: max-content;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 20;
+}
+
+.horizontal-words__bottom-text-1{
+    max-width: 40em;
+    font-size: 1.9rem;
+    line-height: 1.4;
+    font-weight: 450;
+    margin: 0;
+}
+
+.horizontal-words__sticker-svg{
+    position: relative;
+    width: 100%;
+}
+
+.horizontal-words__sticker-cursor{
+    width: 7.5rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(50%, 10%);
+    z-index: 10;
+}
+
+.horizontal-words__sticker-phone{
+    width: 8em;
+position: absolute;
+top: 50%;
+left: 79%;
+transform: translate(-50%,-100%);
+z-index: 10;
+
+
+}
+
+.horizontal-words__arrow-end-svg{
+    width: 8.4375em;
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translate(50%);
+}
+
+.horizontal-words__sticker-watch{
+    width: 6em;
+    position: absolute;
+    top: 50%;
+    left: 17.5%;
+    transform: translate(-50%, -110%);
+    z-index: 10;
+}
+
+.horizontal-words__placeholder-left-svg{
+opacity: 0.05;
+width: 90em;
+position: absolute;
+top: 50%;
+right: 101.5%;
+transform: translate(0%, -50%);
+}
+
+.horizontal-words__h2{
+    font-size: 9vw;
+    line-height: 1;
+    font-weight: 1000;
+    margin: 0;
+    text-transform: lowercase;
+    position: relative;
+    z-index: 2;
+word-spacing: nowrap;}
+
+/* Add this to horizontal-words.css */
+
+.word {
+  display: inline-block;
+  margin-right: clamp(0.25em, 2vw, 0.5em); /* the actual gap between words */
+}
+
+/* Responsive: pull in the side padding on smaller screens so the
+   horizontal-scroll text doesn't start absurdly far off-screen */
+@media (max-width: 900px) {
+  .horizontal-words__relative{
+    padding-left: 12vw;
+    padding-right: 12vw;
+  }
+}
+
+@media (max-width: 600px) {
+  .horizontal-words__relative{
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+  .horizontal-words__bottom-text-1{
+    font-size: 1.1rem;
+    padding: 0 1.25rem;
+  }
+  .horizontal-words__sticker-cursor,
+  .horizontal-words__sticker-phone,
+  .horizontal-words__sticker-watch{
+    width: 4.5em; /* scale stickers down so they don't overwhelm small screens */
+  }
+  .horizontal-words__arrow-svg,
+  .horizontal-words__arrow-end-svg{
+    width: 5em;
+  }
+}

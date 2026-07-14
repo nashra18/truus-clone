@@ -1,0 +1,396 @@
+.logo-work-container{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 3.75rem;   /* 60px */
+    height: 3.4375rem; /* 55px */
+}
+
+.nav-bar__work-blob-svg{
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.logo-work-text{
+    position: relative;
+    z-index: 2;
+    font-weight: 800;
+    margin-left: 5rem;
+    font-size: 2.5rem;
+    color: inherit;
+    letter-spacing: -0.00625rem;
+    transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Epilogue';
+}
+
+.navbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2.5rem;
+    background-color: transparent;
+    z-index: 1000;
+    color: var(--bg-color); /* default = on-dark state, matches your JS default so there's no flash before useEffect runs */
+    transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar.on-dark{
+    color: var(--bg-color);
+}
+.navbar.on-light{
+    color: var(--color-dark);
+}
+
+.logo-truus,
+.nav-bar__whatsapp-svg {
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.logo-truus {
+  width: 9.375rem;
+  height: 2.1875rem;
+  -webkit-mask-image: url("/assets/Navbar SVG/logo-truus.svg");
+  mask-image: url("/assets/Navbar SVG/logo-truus.svg");
+}
+.nav-bar__whatsapp-svg {
+  width: 2rem;
+  height: 2rem;
+  -webkit-mask-image: url("/assets/Navbar SVG/nav-whatsapp.svg");
+  mask-image: url("/assets/Navbar SVG/nav-whatsapp.svg");
+}
+
+.main-header{
+    width: 100%;
+    position: relative;
+}
+
+.nav-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 99;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.nav-hover-trigger{
+    position: relative;
+}
+.nav-popout{
+    position: absolute;
+    background-color: var(--bg-color);
+    color: var(--color-dark);
+    border-radius: 1rem;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0);
+}
+
+.nav-popout-inner{
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-hover-trigger:hover .nav-popout{
+    pointer-events: auto;
+}
+
+.nav-popout h4,
+.nav-popout p,
+.nav-popout a{
+    font-family: 'Epilogue', sans-serif;
+    margin: 0;
+}
+
+.nav-left .nav-popout{
+    top: 0.5rem;
+    left: -0.5rem;
+    width: 20rem;
+    height: 31.25rem;
+}
+
+.nav-left .nav-popout-inner{
+    width: 100%;
+    height: 100%;
+    gap: 1.25rem;
+    padding: 6.25rem 1.5rem 1.5rem 1.5rem;
+}
+
+.nav-left .logo-work-container{
+    position: relative;
+    z-index: 105;
+}
+
+.nav-left:hover .logo-work-text{
+    color: var(--color-dark) !important;
+}
+
+.nav-work-item{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: inherit;
+    cursor: url("/assets/Cursor SVG/cursor-pointer.svg") 12 12, pointer;
+}
+
+.nav-work-item__img-wrap{
+    width: 4.6875rem;
+    height: 4.6875rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.nav-work-item__img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nav-work-item__text{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    margin-top: 0.125rem;
+}
+
+.nav-work-badge{
+    font-size: 1.05rem;
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1.25rem;
+    border-bottom-left-radius: 0.0625rem;
+    width: fit-content;
+}
+
+.badge-maroon{
+    background-color: #B1536e;
+    color: var(--color-dark);
+}
+
+.badge-pink{
+    background-color: #EBB6FA;
+    color: var(--color-dark);
+}
+
+.nav-work-title{
+    margin-top: 3.125rem;
+    font-size: 1.1rem;
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.03125rem;
+}
+
+.nav-work-btn{
+    display: block;
+    text-align: center;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 800;
+    font-size: 1.4rem;
+    text-decoration: none;
+    margin-top: 10rem;
+    cursor: url("/assets/Cursor SVG/cursor-pointer.svg") 12 12, pointer;
+}
+
+.nav-right .logo-whatsapp{
+    position: relative;
+    z-index: 105;
+}
+
+.nav-wa-qr{
+    width: 12rem;
+    height: 12rem;
+    position: relative;
+    top: -4rem;
+    border-radius: 0rem;
+    object-fit: cover;
+}
+
+
+/* ============================================
+   RESPONSIVE — TABLET & MOBILE
+   ============================================ */
+
+@media (max-width: 1024px){
+    .navbar{
+        padding: 1rem 1.5rem;
+    }
+
+    .logo-truus{
+        width: 7.5rem;
+        height: 1.75rem;
+    }
+
+    .logo-work-container{
+        width: 3rem;
+        height: 2.75rem;
+    }
+
+    .logo-work-text{
+        font-size: 1.8rem;
+        margin-left: 3.5rem;
+    }
+
+    .nav-bar__whatsapp-svg{
+        width: 1.6rem;
+        height: 1.6rem;
+    }
+
+    .nav-left .nav-popout{
+        width: 17rem;
+        height: 28rem;
+    }
+
+    .nav-right .nav-popout-inner{
+        width: 20rem;
+    }
+}
+
+@media (max-width: 767px){
+    .navbar{
+        padding: 0.9rem 1.25rem;
+    }
+
+    .logo-truus{
+        width: 6rem;
+        height: 1.4rem;
+    }
+
+    .logo-work-container{
+        width: 2.5rem;
+        height: 2.3rem;
+    }
+
+    .logo-work-text{
+        display: block;         /* explicitly visible — this was the bug */
+        font-size: 1.1rem;
+        margin-left: 2.2rem;
+        letter-spacing: -0.01rem;
+    }
+
+    .nav-bar__whatsapp-svg{
+        width: 1.4rem;
+        height: 1.4rem;
+    }
+
+    .nav-popout{
+        position: fixed;
+        top: 4.5rem;
+        left: 0.75rem;
+        right: 0.75rem;
+        width: auto;
+        max-height: calc(100vh - 5.5rem);
+        overflow-y: auto;
+    }
+
+    .nav-left .nav-popout{
+        top: 4.5rem;
+        left: 0.75rem;
+        width: auto;
+        height: auto;
+        max-height: calc(100vh - 5.5rem);
+    }
+
+    .nav-left .nav-popout-inner{
+        padding: 1.5rem 1.25rem 1.5rem 1.25rem;
+        gap: 1rem;
+    }
+
+    .nav-work-item__img-wrap{
+        width: 3.75rem;
+        height: 3.75rem;
+    }
+
+    .nav-work-title{
+        margin-top: 1.5rem;
+        font-size: 1rem;
+    }
+
+    .nav-work-badge{
+        font-size: 0.9rem;
+        padding: 0.2rem 0.6rem;
+    }
+
+    .nav-work-btn{
+        margin-top: 2rem;
+        padding: 1rem;
+        font-size: 1.1rem;
+    }
+
+    .nav-right .nav-popout{
+        right: 0.75rem;
+        left: auto;
+    }
+
+    .nav-right .nav-popout-inner{
+        width: auto;
+        padding: 1.5rem 1.25rem;
+    }
+
+    .nav-wa-qr{
+        width: 8rem;
+        height: 8rem;
+        top: -2rem;
+    }
+
+    .nav-wa-title{
+        font-size: 1.2rem;
+    }
+
+    .nav-wa-desc{
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+    }
+
+    .nav-wa-link-text{
+        padding: 0.9rem;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 380px){
+    .navbar{
+        padding: 0.75rem 1rem;
+    }
+
+    .logo-truus{
+        width: 5rem;
+        height: 1.15rem;
+    }
+
+    .logo-work-container{
+        width: 2.2rem;
+        height: 2rem;
+    }
+
+    .logo-work-text{
+        font-size: 0.95rem;
+        margin-left: 1.9rem;
+    }
+
+    .nav-popout{
+        left: 0.5rem;
+        right: 0.5rem;
+    }
+}

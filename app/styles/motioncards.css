@@ -1,0 +1,232 @@
+.motion-card-section{
+    position: relative;
+    width: 100%;
+    padding: 10vw 5vw 8vw;
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.motion-card__heading{
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto 4vw;
+    position: relative;
+}
+.motion-card__title{
+    font-family: 'Epilogue',sans-serif;
+    font-size: clamp(2rem, 6vw, 7rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.1vw;
+    color: var(--color-dark);
+    margin-bottom: 0;
+}
+.motion-card__subtitle{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.4rem, 6vw, 6.5rem);
+    line-height: 1.34;
+    letter-spacing: -0.08em;
+    color: var(--color-dark);
+    position: relative;
+    display: inline-block;
+    top: clamp(-2rem, -5vw, -1rem);
+}
+
+.motion-card__sticker{
+    position: absolute;
+    display: inline-block;
+    pointer-events: none;
+}
+.motion-card__sticker--top{
+    top: 0.9vw;
+    right: -1vw;
+    width: 1em;
+    height:1em;
+    rotate: -10deg;
+}
+
+.motion-card__underline-svg{
+    display: block;
+    width: 100%;
+    max-width: clamp(180px, 30vw, 380px);
+    margin: 1vw auto 0;
+    color: var(--color-dark);
+    height: auto;
+}
+
+.motion-card__cards-area{
+    position: relative;
+    width: 100%;
+    min-width: 55vw;
+    height: 25vw;
+    margin: 3vw auto 5vw;
+}
+.motion-card__blob{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-116.5%, 45%);
+    height: 30vw;
+    z-index: 0;
+    pointer-events: none;
+}
+.motion-card__blob-svg{
+    width: 100%;
+    height: 100%;
+}
+
+.motion-card__cards{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    flex-wrap: nowrap;
+}
+
+.motion-card__card{
+    position: relative;
+    width: 17vw;
+    height: 22vw;
+    border-radius: 0.35rem;
+    overflow: clip;
+    flex-shrink: 0;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+.motion-card__card-image{
+    width: 100%;
+    height: 100%;
+    border-color: #d9d2cb;
+    border-radius: 0.375rem;
+    overflow: hidden;
+}
+.motion-card__card-image .cover-image{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.motion-card__card--1{ transform: rotate(-6deg); margin-right: -2vw; z-index: 1; }
+.motion-card__card--2{ transform: rotate(6deg); margin-right: -2vw; z-index: 2; left: -2rem; bottom: -3rem; }
+.motion-card__card--3{ transform: rotate(6deg); margin-right: -2.1vw; z-index: 3; left: -2rem; bottom: -3rem; }
+.motion-card__card--4{ transform: rotate(4deg); margin-right: -2vw; z-index: 4; left: -3.5rem; bottom: -2rem; }
+
+.motion-card__floating-labels{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none; /* wrapper stays click-through */
+}
+.motion-card__floating-label{
+    position: absolute;
+    padding: 0.2rem 0.7rem;
+    border-radius: 9999px;
+    border-bottom-left-radius: 0;
+    z-index: 10;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: auto; /* re-enable so hover/inertia actually fires */
+}
+.motion-card__floating-text{
+    pointer-events: none;
+    margin: 0;
+    font-size: clamp(0.7rem, 1.4vw, 1rem);
+    font-weight: 450;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--color-dark);
+}
+
+/* fixed: classnames now match the JSX exactly (motion__ not motion-card__) */
+.motion__floating-label--pink{ background-color: #efbbd8; top: 31%; left: 30%; }
+.motion__floating-label--orange{ background-color: #dcec9d; top: 69%; left: 48%; }
+
+.motion-card__footer-text{
+    max-width: 600px;
+    margin: 7vw auto 0;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
+.motion-card__description{
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(1rem, 1.8vw, 1.3rem);
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--color-dark);
+    letter-spacing: -0.2px;
+}
+
+/* ===== TABLET ===== */
+@media (max-width: 1024px) {
+  .motion-card__card{
+    width: 20vw;
+    height: 26vw;
+  }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .motion-card-section{
+    padding: 18vw 6vw 14vw;
+  }
+  .motion-card__title{
+    font-size: clamp(2.2rem, 9vw, 3rem);
+  }
+  .motion-card__subtitle{
+    font-size: clamp(2.3rem, 10vw, 3.2rem);
+    top: -0.5rem;
+  }
+  .motion-card__sticker--top{
+    width: 3.5rem;
+    height: 2.1rem;
+    top: 0;
+    right: 0;
+  }
+  .motion-card__underline-svg{
+    max-width: 65vw;
+    margin-top: 3vw;
+  }
+
+  .motion-card__cards{
+    gap: 0.5rem;
+  }
+  .motion-card__card{
+    width: 32vw;
+    height: 42vw;
+  }
+  .motion-card__card--2{
+    left: -1.4rem;
+    bottom: -1.8rem;
+  }
+  .motion-card__card--3{
+    left: -1.4rem;
+    bottom: -1.8rem;
+  }
+  .motion-card__card--4{
+    display: none;
+  }
+  .motion__floating-label--pink{
+    top: 20%;
+    left: 15%;
+  }
+  .motion__floating-label--orange{
+    top: 75%;
+    left: 65%;
+  }
+  .motion-card__floating-text{
+    font-size: 0.8rem;
+    padding: 0.25rem 0.6rem;
+  }
+  .motion-card__description{
+    font-size: 1.15rem;
+    padding: 0 2vw;
+  }
+}

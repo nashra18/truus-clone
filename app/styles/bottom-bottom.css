@@ -1,0 +1,291 @@
+.main-footer{
+    padding: 10px;
+    background-color: var(--bg-color);
+}
+.footer-inner{
+    background-color: var(--color-darkblue);
+    border-radius: 20px;
+    padding: 80px 40px 40px;
+    position: relative;
+    overflow: hidden;
+    min-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.footer-top{
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    z-index: 5;
+}
+.footer-column{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    color: var(--color-white);
+}
+.footer-badge{
+    display: inline-block;
+    font-family: 'Epilogue',sans-serif;
+    padding: 8px 15px;
+    background: var(--color-white);
+    color: var(--color-black);
+    align-items: center;
+    border-bottom-left-radius: 20px;
+    font-size: 1rem;
+    font-weight: 450;
+    width: fit-content;
+    text-transform: lowercase;
+}
+
+.footer-column h3 {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.footer-column address{
+    font-family: 'Epilogue', sans-serif;
+    font-style: normal;
+    font-size: 2rem;
+    font-weight: 1000;
+    line-height: 1.2;
+}
+.footer-map-link{
+    color: var(--color-white);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    width: fit-content;
+    padding-bottom: 4px;
+    margin-top: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-email,
+.footer-whatsapp{
+    font-family: 'Epilogue', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.footer-note{
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    opacity: 0.6;
+    margin-top: 4px;
+}
+
+.footer-socials{
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+.single-social{
+    width: 2.2rem;
+    height: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.single-social:hover{
+    transform: scale(1.15);
+    opacity: 0.8;
+}
+
+/* ===== BOTTOM SECTION: big wordmark + scattered stickers ===== */
+.footer-bottom{
+    position: relative;
+    width: 100%;
+    margin-top: 6vw;
+}
+
+.footer-big-text{
+    width: 100%;
+    color: var(--color-white);
+    position: relative;
+    z-index: 1;
+}
+.footer-logo__svg{
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* wrapper sits on top of the wordmark, individual stickers positioned absolutely inside it */
+.footer-sticker{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+.footer-sticker img{
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* scattered placement, sizes vary so it doesn't feel like a grid */
+.sticker-smiley{
+    position: absolute;
+    top: -6%;
+    left: 6%;
+    width: 5.5vw;
+    max-width: 90px;
+    transform: rotate(-8deg);
+}
+.sticker-heart{
+    position: absolute;
+    top: 55%;
+    left: 22%;
+    width: 4vw;
+    max-width: 65px;
+    transform: rotate(12deg);
+}
+.sticker-hands{
+    position: absolute;
+    top: -10%;
+    left: 42%;
+    width: 6vw;
+    max-width: 100px;
+    transform: rotate(6deg);
+}
+.sticker-100{
+    position: absolute;
+    top: 60%;
+    left: 58%;
+    width: 5vw;
+    max-width: 80px;
+    transform: rotate(-10deg);
+}
+.sticker-camera{
+    position: absolute;
+    top: -8%;
+    left: 74%;
+    width: 5.5vw;
+    max-width: 90px;
+    transform: rotate(9deg);
+}
+.sticker-boom{
+    position: absolute;
+    top: 50%;
+    left: 90%;
+    width: 4.5vw;
+    max-width: 75px;
+    transform: rotate(-6deg);
+}
+
+/* ===== TABLET ===== */
+@media (max-width: 1024px) {
+    .footer-inner{
+        padding: 60px 30px 30px;
+        min-height: auto;
+    }
+    .footer-top{
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+    .footer-column{
+        flex: 1 1 45%;
+    }
+    .footer-column h3{
+        font-size: 1.8rem;
+    }
+    .footer-column address{
+        font-size: 1.5rem;
+    }
+    .footer-email,
+    .footer-whatsapp{
+        font-size: 1.3rem;
+    }
+    .sticker-smiley{ width: 7vw; }
+    .sticker-heart{ width: 5.5vw; }
+    .sticker-hands{ width: 8vw; }
+    .sticker-100{ width: 6.5vw; }
+    .sticker-camera{ width: 7vw; }
+    .sticker-boom{ width: 6vw; }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .footer-inner{
+        padding: 40px 20px 24px;
+        border-radius: 14px;
+    }
+    .footer-top{
+        flex-direction: column;
+        gap: 28px;
+    }
+    .footer-column{
+        flex: 1 1 100%;
+    }
+    .footer-column h3{
+        font-size: 1.5rem;
+    }
+    .footer-column address{
+        font-size: 1.3rem;
+    }
+    .footer-email,
+    .footer-whatsapp{
+        font-size: 1.15rem;
+    }
+    .footer-badge{
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+    .footer-bottom{
+        margin-top: 12vw;
+    }
+
+    /* stickers repositioned + shrunk so they don't overlap on narrow screens */
+    .sticker-smiley{
+        width: 11vw;
+        max-width: 48px;
+        top: -8%;
+        left: 4%;
+    }
+    .sticker-heart{
+        width: 9vw;
+        max-width: 40px;
+        top: 62%;
+        left: 12%;
+    }
+    .sticker-hands{
+        width: 12vw;
+        max-width: 52px;
+        top: -12%;
+        left: 40%;
+    }
+    .sticker-100{
+        width: 10vw;
+        max-width: 44px;
+        top: 65%;
+        left: 55%;
+    }
+    .sticker-camera{
+        width: 11vw;
+        max-width: 48px;
+        top: -10%;
+        left: 76%;
+    }
+    .sticker-boom{
+        width: 9vw;
+        max-width: 40px;
+        top: 55%;
+        left: 88%;
+    }
+}
