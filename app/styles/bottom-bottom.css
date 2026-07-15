@@ -70,6 +70,20 @@
     flex-direction: column;
 }
 
+/* Underline was width:100% of the <a>, which stretches it to match the
+   "Google Maps" text width on every screen (since the link is
+   width: fit-content, 100% == text width). Giving the svg its own fixed
+   proportion + a max-width cap makes it a short accent line instead of
+   spanning the full word, consistently at every breakpoint. */
+.draw-btn__svg{
+    width: 65%;
+    max-width: 90px;
+    height: auto;
+    display: block;
+    margin-top: 4px;
+    color: currentColor;
+}
+
 .footer-email,
 .footer-whatsapp{
     font-family: 'Epilogue', sans-serif;
@@ -139,53 +153,54 @@
     user-select: none;
 }
 
-/* scattered placement, sizes vary so it doesn't feel like a grid */
+/* scattered placement, sizes increased across the board so stickers read
+   more clearly against the big wordmark */
 .sticker-smiley{
     position: absolute;
     top: -6%;
     left: 6%;
-    width: 5.5vw;
-    max-width: 90px;
+    width: 8vw;
+    max-width: 130px;
     transform: rotate(-8deg);
 }
 .sticker-heart{
     position: absolute;
     top: 55%;
     left: 22%;
-    width: 4vw;
-    max-width: 65px;
+    width: 6vw;
+    max-width: 95px;
     transform: rotate(12deg);
 }
 .sticker-hands{
     position: absolute;
     top: -10%;
     left: 42%;
-    width: 6vw;
-    max-width: 100px;
+    width: 8.5vw;
+    max-width: 140px;
     transform: rotate(6deg);
 }
 .sticker-100{
     position: absolute;
     top: 60%;
     left: 58%;
-    width: 5vw;
-    max-width: 80px;
+    width: 7vw;
+    max-width: 115px;
     transform: rotate(-10deg);
 }
 .sticker-camera{
     position: absolute;
     top: -8%;
     left: 74%;
-    width: 5.5vw;
-    max-width: 90px;
+    width: 8vw;
+    max-width: 130px;
     transform: rotate(9deg);
 }
 .sticker-boom{
     position: absolute;
     top: 50%;
     left: 90%;
-    width: 4.5vw;
-    max-width: 75px;
+    width: 6.5vw;
+    max-width: 105px;
     transform: rotate(-6deg);
 }
 
@@ -212,12 +227,16 @@
     .footer-whatsapp{
         font-size: 1.3rem;
     }
-    .sticker-smiley{ width: 7vw; }
-    .sticker-heart{ width: 5.5vw; }
-    .sticker-hands{ width: 8vw; }
-    .sticker-100{ width: 6.5vw; }
-    .sticker-camera{ width: 7vw; }
-    .sticker-boom{ width: 6vw; }
+    .draw-btn__svg{
+        width: 65%;
+        max-width: 75px;
+    }
+    .sticker-smiley{ width: 10vw; max-width: 100px; }
+    .sticker-heart{ width: 8vw; max-width: 78px; }
+    .sticker-hands{ width: 11vw; max-width: 110px; }
+    .sticker-100{ width: 9.5vw; max-width: 92px; }
+    .sticker-camera{ width: 10vw; max-width: 100px; }
+    .sticker-boom{ width: 9vw; max-width: 85px; }
 }
 
 /* ===== MOBILE ===== */
@@ -247,44 +266,50 @@
         font-size: 0.85rem;
         padding: 6px 12px;
     }
+    .draw-btn__svg{
+        width: 60%;
+        max-width: 60px;
+    }
     .footer-bottom{
         margin-top: 12vw;
     }
 
-    /* stickers repositioned + shrunk so they don't overlap on narrow screens */
+    /* stickers repositioned + sized up (from the old shrunk mobile
+       values) so they still read clearly on narrow screens without
+       overlapping */
     .sticker-smiley{
-        width: 11vw;
-        max-width: 48px;
+        width: 28vw;
+        max-width: 68px;
         top: -8%;
         left: 4%;
     }
     .sticker-heart{
-        width: 9vw;
-        max-width: 40px;
+        width: 25vw;
+        max-width: 56px;
         top: 62%;
         left: 12%;
     }
     .sticker-hands{
-        width: 12vw;
-        max-width: 52px;
+        width: 29vw;
+        max-width: 72px;
         top: -12%;
         left: 40%;
     }
     .sticker-100{
-        width: 10vw;
-        max-width: 44px;
+        width: 27vw;
+        max-width: 62px;
         top: 65%;
         left: 55%;
     }
     .sticker-camera{
-        width: 11vw;
-        max-width: 48px;
+        width: 28vw;
+        max-width: 68px;
         top: -10%;
         left: 76%;
     }
     .sticker-boom{
-        width: 9vw;
-        max-width: 40px;
+        width: 13vw;
+        max-width: 58px;
         top: 55%;
         left: 88%;
     }

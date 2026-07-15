@@ -49,11 +49,19 @@ html, body{
     word-break: break-word;
 }
 
+/* Divider now always inherits the card's own text color (currentColor)
+   instead of a hardcoded rgba white/black split. Previously .card-green
+   and .card-darkblue relied on two different rules (one default, one
+   override) to get the right contrast — on the laptop breakpoint where
+   card size/padding change, that split made the divider invisible on
+   those first two cards. currentColor removes the guesswork: whatever
+   color the card text is, the divider matches it, on every screen. */
 .card-divider-svg{
     width: 100%;
     height: auto;
     display: block;
-    color: rgba(255, 255, 255, 0.8);
+    color: currentColor;
+    opacity: 0.8;
     margin: 0;
 }
 
@@ -107,23 +115,24 @@ html, body{
     right: -35px;
 }
 
-.card-pink .card-divider-svg,
-.card-orange .card-divider-svg,
-.card-darkblue .card-divider-svg{
-    color: rgba(0, 0, 0, 0.8);
-}
-
 .class-list{
     list-style: none;
     font-weight: 500;
     font-family: serif;
 }
+
+/* Bullet + text alignment — was using a fixed margin-top (0.7vw) on the
+   svg to "eyeball" it into place next to the text, which drifts out of
+   alignment as font-size and li height change across breakpoints.
+   align-items: center on the li vertically centers the bullet against
+   the text baseline area consistently at every screen size, so the
+   margin-top hack is no longer needed. */
 .class-list li{
     margin-bottom: 0.5vw;
     font-size: 1.15rem;
     font-weight: 500;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.9vw;
     line-height: 1.3;
     letter-spacing: -0.03vw;
@@ -132,65 +141,7 @@ html, body{
     width: 1vw;
     height: auto;
     flex-shrink: 0;
-    margin-top: 0.7vw;
     color: currentColor;
-}
-
-/* ---- Stickers: base rule pulls them out of flex flow, above the card ---- */
-.card-sticker{
-    position: absolute;
-    z-index: 1;
-    pointer-events: none;
-}
-.card-sticker img{
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-:root{
-    --sticker-camera-w: 4em;
-    --sticker-phone-w: 4em;
-    --sticker-smiley-w: 4em;
-    --sticker-hand-w: 4em;
-    --sticker-heart-w: 4em;
-
-    --sticker-camera-top: -22px;
-    --sticker-camera-left: 26px;
-    --sticker-phone-top: -22px;
-    --sticker-phone-left: 33px;
-    --sticker-smiley-top: -24px;
-    --sticker-hand-top: -20px;
-    --sticker-heart-top: -24px;
-    --sticker-heart-right: 13px;
-}
-
-.sticker-camera{
-    width: var(--sticker-camera-w);
-    top: var(--sticker-camera-top);
-    left: var(--sticker-camera-left);
-}
-.sticker-phone{
-    width: var(--sticker-phone-w);
-    top: var(--sticker-phone-top);
-    left: var(--sticker-phone-left);
-}
-.sticker-smiley{
-    width: var(--sticker-smiley-w);
-    top: var(--sticker-smiley-top);
-    left: 50%;
-    transform: translateX(-50%);
-}
-.sticker-hand{
-    width: var(--sticker-hand-w);
-    top: var(--sticker-hand-top);
-    left: 50%;
-    transform: translateX(-50%);
-}
-.sticker-heart{
-    width: var(--sticker-heart-w);
-    top: var(--sticker-heart-top);
-    right: var(--sticker-heart-right);
 }
 
 /* ---- Title ---- */
@@ -225,9 +176,11 @@ html, body{
 }
 
 .title-underline-svg{
+    display: block;
+    flex-shrink: 0;
     width: clamp(110px, 14vw, 170px);
     height: auto;
-    color: var(--color-dark);
+    color: var(--color-dark, #1a1a1a);
     margin-top: clamp(-4px, -0.5vw, 0px);
 }
 
@@ -280,7 +233,7 @@ html, body{
         max-width: 100%;
     }
     .card{
-        position: static;
+        position: relative;
         width: 100%;
         max-width: 300px;
         height: auto;
@@ -288,11 +241,6 @@ html, body{
         transform: none !important;
         left: auto !important;
         top: auto !important;
-    }
-    .card-sticker{
-        position: static;
-        margin-bottom: 0.5rem;
-        transform: none !important;
     }
     .title-container{
         margin-top: 25vw;
@@ -304,7 +252,7 @@ html, body{
         line-height: 1.2;
     }
     .title-underline-svg{
-        width: clamp(90px, 24vw, 130px);
+        width: clamp(90px, 24vw, 120px);
     }
 }
 
@@ -316,7 +264,6 @@ html, body{
     }
     .card-title{
         font-size: 1.2rem;
-        
     }
     .main-title{
         font-size: 1.3rem;

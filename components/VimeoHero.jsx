@@ -18,7 +18,7 @@ export default function VimeoHero() {
                 duration: 1,
                 ease: "power3.out",
                 stagger: 0.12,
-                delay: 0.3,
+                delay: 0.5,
             });
         }, titleRef);
 

@@ -1,6 +1,8 @@
 import { CARDS_DATA } from "@/lib/data";
 
+
 export default function ServiceCards() {
+ 
   return (
     <>
       <div className="title-container">
@@ -33,15 +35,7 @@ export default function ServiceCards() {
       <div className="cards-wrapper" id="cards-wrapper">
         {CARDS_DATA.map((card) => (
           <div key={card.color} className={`card card-${card.color}`}>
-            <div className={`card-sticker sticker-${card.sticker}`}>
-              <img
-                src={`/assets/Card-Sticker SVG/sticker-${card.sticker}.svg`}
-                width="100%"
-                loading="lazy"
-                aria-hidden="true"
-                alt=""
-              />
-            </div>
+           
 
             <h3 className="card-title">{card.title}</h3>
             <svg
